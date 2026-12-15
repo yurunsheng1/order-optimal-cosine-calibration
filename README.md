@@ -1,6 +1,6 @@
 # Order-Optimal Cosine Similarity Matrix Calibration
 
-This repository contains **experiments for our method** in *Order-Optimal Cosine Similarity Matrix Calibration* by **Runsheng Yu and Changyi Ma**. We study how to recover pairwise cosine similarities when 80–95% of the feature entries are missing.
+This repository contains **experiments for our method** in [*Order-Optimal Cosine Similarity Matrix Calibration*](https://arxiv.org/abs/2612.09837) by **Runsheng Yu and Changyi Ma**. We study how to recover pairwise cosine similarities when 80–95% of the feature entries are missing.
 
 ## Method
 
