@@ -41,7 +41,7 @@ We evaluate 10,000 samples per dataset at 80%, 85%, 90% and 95% missingness. The
 
 **Mean MSE at 90% missingness**
 
-| Dataset | NOCAL | Li (ACML 2020) | Ma et al. (TKDE 2026) | Ours (10 steps) |
+| Dataset | [NOCAL](https://proceedings.mlr.press/v129/li20b/li20b.pdf#page=10) | CYCLIC (Li, 2020) | Ma et al. (TKDE 2026) | Ours (10 steps) |
 |---|---:|---:|---:|---:|
 | KMNIST | 0.21280 | 0.15526 | 0.04287 | **0.01354** |
 | UCI HAR | 0.17663 | 0.12734 | 0.04972 | **0.02795** |
@@ -94,6 +94,6 @@ Each output directory receives a fresh `runs.csv`. A single dense float32 matrix
 
 ## Baselines
 
-- **NOCAL** computes cosine on jointly observed coordinates and returns zero when the denominator vanishes.
-- **Li (ACML 2020)** uses CYCLIC with 40 randomized sweeps and partition size 100. Wenye Li, [Scalable Calibration of Affinity Matrices from Incomplete Observations](https://proceedings.mlr.press/v129/li20b.html).
+- **NOCAL** follows the uncalibrated baseline in [Li (ACML 2020, Section 4, p. 762)](https://proceedings.mlr.press/v129/li20b/li20b.pdf#page=10). It computes cosine using only features observed in both samples. Our implementation returns zero when the denominator vanishes.
+- **CYCLIC (Li, ACML 2020)** starts from NOCAL and uses 40 randomized sweeps with partition size 100. Wenye Li, [Scalable Calibration of Affinity Matrices from Incomplete Observations](https://proceedings.mlr.press/v129/li20b.html).
 - **Ma et al. (TKDE 2026)** uses rank 50, regularization 0.001 and eight block Krylov steps. Changyi Ma, Runsheng Yu, Xiao Chen, Youzhi Zhang and Zhen Lei, [A Low-Rank Perspective on Similarity Matrix Completion](https://doi.org/10.1109/TKDE.2026.3702548).
