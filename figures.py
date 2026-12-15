@@ -38,9 +38,9 @@ with (out / "matrix_metrics.csv").open() as f:
 cols = [
     ("truth", "Complete data"),
     ("nocal_90", "NOCAL"),
-    ("cyclic40_90", "Li (ACML 2020)"),
-    ("ma50_90", "Ma et al. (TKDE 2026)"),
-    ("proj10_90", "Ours (10 steps)"),
+    ("cyclic40_90", "CYCLIC"),
+    ("ma50_90", "SMCNN"),
+    ("proj10_90", "Ours"),
 ]
 sweep = cols[:1] + [(f"proj10_{r}", f"{r}% missing") for r in (80, 85, 90, 95)]
 cmap = LinearSegmentedColormap.from_list(
@@ -103,7 +103,7 @@ def plot(file, title, panels, err=False):
     fig.text(
         0.032,
         0.023,
-        "Ordering uses complete-data clustering for display only.  MSE covers all off-diagonal pairs among 10,000 samples (mask seed 958).",
+        "Ours uses 10 steps.  Clustering sets the display order only.  MSE covers all off-diagonal pairs among 10,000 samples (seed 958).",
         size=10,
     )
     fig.savefig(dest / (file + ".png"), dpi=155)
@@ -142,9 +142,9 @@ def time_plot():
     )
     styles = [
         ("nocal", "NOCAL", "#647a8e", "x:"),
-        ("cyclic40", "Li (ACML 2020)", "#7c57be", "^--"),
-        ("ma50", "Ma et al. (TKDE 2026)", "#c05210", "s-"),
-        ("proj10", "Ours (10 steps)", "#00796d", "o-"),
+        ("cyclic40", "CYCLIC", "#7c57be", "^--"),
+        ("ma50", "SMCNN", "#c05210", "s-"),
+        ("proj10", "Ours", "#00796d", "o-"),
     ]
 
     for j, (name, title) in enumerate(datasets.items()):
@@ -192,7 +192,7 @@ def time_plot():
         ncol=len(styles),
         columnspacing=3.5,
     )
-    note = "10,000 samples per dataset, three masks.  Timings include centering and dense output."
+    note = "10,000 samples per dataset, three masks.  Ours uses 10 steps.  Timings include centering and dense output."
     note += "  Lower is better on both rows."
     fig.text(0.03, 0.035, note, fontsize=9.5)
     fig.savefig(dest / "centered_10steps.png", dpi=175)

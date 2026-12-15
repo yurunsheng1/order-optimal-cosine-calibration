@@ -41,7 +41,9 @@ We evaluate 10,000 samples per dataset at 80%, 85%, 90% and 95% missingness. The
 
 **Mean MSE at 90% missingness**
 
-| Dataset | [NOCAL](https://proceedings.mlr.press/v129/li20b/li20b.pdf#page=10) | CYCLIC (Li, 2020) | Ma et al. (TKDE 2026) | Ours (10 steps) |
+Ours uses 10 projection steps throughout. See [Baselines](#baselines) for method references.
+
+| Dataset | NOCAL | CYCLIC | SMCNN | Ours |
 |---|---:|---:|---:|---:|
 | KMNIST | 0.21280 | 0.15526 | 0.04287 | **0.01354** |
 | UCI HAR | 0.17663 | 0.12734 | 0.04972 | **0.02795** |
@@ -94,6 +96,11 @@ Each output directory receives a fresh `runs.csv`. A single dense float32 matrix
 
 ## Baselines
 
-- **NOCAL** follows the uncalibrated baseline in [Li (ACML 2020, Section 4, p. 762)](https://proceedings.mlr.press/v129/li20b/li20b.pdf#page=10). It computes cosine using only features observed in both samples. Our implementation returns zero when the denominator vanishes.
-- **CYCLIC (Li, ACML 2020)** starts from NOCAL and uses 40 randomized sweeps with partition size 100. Wenye Li, [Scalable Calibration of Affinity Matrices from Incomplete Observations](https://proceedings.mlr.press/v129/li20b.html).
-- **Ma et al. (TKDE 2026)** uses rank 50, regularization 0.001 and eight block Krylov steps. Changyi Ma, Runsheng Yu, Xiao Chen, Youzhi Zhang and Zhen Lei, [A Low-Rank Perspective on Similarity Matrix Completion](https://doi.org/10.1109/TKDE.2026.3702548).
+- **NOCAL** computes cosine on features observed in both samples, following [Li (2020, Section 4, p. 762)](https://proceedings.mlr.press/v129/li20b/li20b.pdf#page=10). Our implementation returns zero when the denominator vanishes.
+- **CYCLIC** starts from NOCAL and applies the cyclic projection algorithm of [Li (2020)](https://proceedings.mlr.press/v129/li20b.html) for 40 randomized sweeps with partition size 100.
+- **SMCNN** uses the nuclear norm formulation of [Ma et al. (2026)](https://doi.org/10.1109/TKDE.2026.3702548) with rank 50, regularization 0.001 and eight block Krylov steps.
+
+## References
+
+1. Wenye Li. [Scalable Calibration of Affinity Matrices from Incomplete Observations](https://proceedings.mlr.press/v129/li20b.html). *ACML*, 2020, pp. 753–768.
+2. Changyi Ma, Runsheng Yu, Xiao Chen, Youzhi Zhang and Zhen Lei. [A Low-Rank Perspective on Similarity Matrix Completion](https://doi.org/10.1109/TKDE.2026.3702548). *IEEE TKDE*, 38(9), 2026, pp. 5581–5593.
